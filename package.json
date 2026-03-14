@@ -1,0 +1,30 @@
+{
+  "name": "@striderlabs/mcp-nordstrom",
+  "version": "1.0.0",
+  "description": "Model Context Protocol connector for Nordstrom retail",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "mcp-nordstrom": "dist/index.js"
+  },
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --platform=node --outfile=dist/index.js --format=cjs --external:playwright --external:playwright-core --external:chromium-bidi",
+    "dev": "ts-node src/index.ts",
+    "start": "node dist/index.js",
+    "pack": "npm run build && npm pack"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "playwright": "^1.40.0",
+    "zod": "^3.22.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "esbuild": "^0.20.0",
+    "typescript": "^5.0.0",
+    "ts-node": "^10.9.0"
+  },
+  "files": ["dist/", "README.md"],
+  "keywords": ["mcp", "nordstrom", "retail", "shopping", "model-context-protocol"],
+  "license": "MIT"
+}
